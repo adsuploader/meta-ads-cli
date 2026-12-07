@@ -15,7 +15,7 @@
 
 ---
 
-The `ads` CLI reads performance, changes live campaigns and launches new ads in bulk, from your terminal, a script or an AI coding agent. It follows the same per-account agent permissions as the [Meta Ads MCP server](https://github.com/adsuploader/meta-ads-mcp), so changes on accounts set to Approval wait in the **Agent Inbox** until a person approves them.
+The `ads` CLI reads performance, changes live campaigns and launches new ads in bulk, from your terminal, a script or an AI agent: Claude Code, Codex, Grok Build (formerly Cursor), Antigravity, Gemini CLI, or an always-on agent such as Grok Bot, OpenClaw or Hermes Agent. You set the rules your agent works by; the CLI carries out its changes and adds no AI of its own. It follows the same per-account agent permissions as the [Meta Ads MCP](https://github.com/adsuploader/meta-ads-mcp), so changes on accounts set to Approval wait in the **Agent Inbox** until a person approves them.
 
 > **Preview first.** `ads create:preview` and every `ads edit:*` command show exactly what would change before anything is created or edited.
 
@@ -55,7 +55,9 @@ ads accounts                     # list your ad accounts
 ads account act_123456           # set the default account
 ads insights:health --campaign <id> --preset last_30d   # how is this campaign doing?
 ads upload hero.jpg https://cdn.example.com/video.mp4   # local files and public URLs
-ads upload:drive "https://drive.google.com/drive/folders/..."   # a whole Drive folder
+ads upload:drive "https://drive.google.com/drive/folders/..."   # a Google Drive folder
+ads upload:dropbox "https://www.dropbox.com/scl/fo/..."         # a Dropbox folder
+ads upload:frameio "https://next.frame.io/share/..."            # a Frame.io share
 ads create:preview spec.json     # dry run: see exactly what would be created
 ads create spec.json             # create the ads
 ```
@@ -99,7 +101,7 @@ A spec is a small JSON file describing what to build: the media, the copy, the C
 
 | Command | What it does |
 | --- | --- |
-| `ads upload <inputs…>` · `ads upload:drive <url>` · `ads uploads` | Upload media from files, URLs or Drive, and list batches |
+| `ads upload <inputs…>` · `ads upload:drive <url>` · `ads upload:dropbox <url>` · `ads upload:frameio <url>` · `ads uploads` | Upload media from files, URLs, Google Drive, Dropbox or Frame.io, and list batches |
 | `ads create spec.json` · `ads create:preview` · `ads create:interactive` | Create ads, dry-run, or use the guided wizard |
 | `ads duplicator:copy` · `ads duplicator:copy:preview` | Copy campaigns, ad sets or ads by ID |
 | `ads duplicator:post-id` · `ads duplicator:post-id:preview` | Duplicate ads by Page post ID, keeping social proof |
@@ -123,13 +125,15 @@ Each ad account has its own **Agent Launch** and **Agent Edit** setting in the A
 
 ## Drive it from an AI agent
 
-The package ships a `SKILL.md` describing every command and option for coding agents (Claude Code, Cursor, Codex). Point your agent at `node_modules/@adsuploader/cli/SKILL.md`, then ask in plain language:
+The package ships a `SKILL.md` describing every command and option for coding agents (Claude Code, Codex, Grok Build, Antigravity, Gemini CLI). Point your agent at `node_modules/@adsuploader/cli/SKILL.md`, give it your rules, then ask in plain language:
 
 - *"Which ad sets in my Sales campaign spent the most last week without a purchase? Pause them."*
 - *"Raise the daily budget by 20% on any ad set with a CPA under $30 over the last 7 days, with a reason for each change."*
 - *"Using any ad from my Sales ad set as the template, launch these 100 creatives, with a unique headline and primary text for each."*
 - *"Duplicate the ad behind this Facebook post into my Retargeting ad set so the likes and comments carry over."*
 - *"Assemble a build from these creatives and copy, then give me the link to review and launch it in the web app."*
+
+Agents that run on their own, such as Grok Bot, OpenClaw or Hermes Agent, sign in with an API key (`ads login --api-key` or `ADS_API_KEY`) instead of a browser. Setup for each: [Claude Code](https://adsuploader.com/meta-ads-mcp/claude) · [Codex](https://adsuploader.com/meta-ads-mcp/codex) · [Grok Build](https://adsuploader.com/meta-ads-mcp/grok-build) · [Antigravity](https://adsuploader.com/meta-ads-mcp/antigravity) · [Grok Bot](https://adsuploader.com/meta-ads-mcp/grok-bot) · [OpenClaw](https://adsuploader.com/meta-ads-mcp/openclaw) · [Hermes Agent](https://adsuploader.com/meta-ads-mcp/hermes-agent) · [Your own server](https://adsuploader.com/meta-ads-mcp/remote-agents)
 
 ## Partnership (branded content) ads
 
@@ -149,7 +153,7 @@ The build opens in the Ads Uploader web uploader, so you keep a human review-and
 ## Learn more
 
 - **Docs:** [CLI](https://adsuploader.com/docs/automation/cli) · [Edits and the Agent Inbox](https://adsuploader.com/docs/automation/edits) · [Insights](https://adsuploader.com/docs/automation/insights)
-- **Website:** [CLI for Meta Ads](https://adsuploader.com/meta-ads-cli) · [MCP for Meta Ads](https://adsuploader.com/mcp-meta-ads)
+- **Website:** [Meta Ads CLI](https://adsuploader.com/meta-ads-cli) · [Meta Ads MCP](https://adsuploader.com/meta-ads-mcp) · [Agent Inbox](https://adsuploader.com/agent-inbox) · [API keys](https://adsuploader.com/docs/automation/api-keys)
 - **Security:** [SECURITY.md](./SECURITY.md) · **Privacy:** [PRIVACY.md](./PRIVACY.md)
 
 ## Support
